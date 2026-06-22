@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Горизонт — Карьер талькохлорита · Карелия</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.0.0/index.css">
+<style>
+:root{
+  --paper:#F2EDE4;
+  --graphite:#1A1D1C;
+  --stone:#5A6B5F;
+  --ochre:#A8653A;
+  --ink:#1A1A1A;
+  --milk:#F5F1E8;
+  --line:#C9C4BA;
+  --pad: clamp(24px, 8vw, 120px);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Inter', system-ui, sans-serif;
+  font-size:18px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.display{
+  font-family:'Space Grotesk','Neue Haas Grotesk',sans-serif;
+  font-weight:500;
+  letter-spacing:-0.03em;
+  line-height:0.92;
+}
+.mono{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  font-weight:400;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+
+/* NAV */
+nav.sticky{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:100;
+  background:rgba(242,237,228,0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom:1px solid var(--line);
+  padding: 16px var(--pad);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-family:'Space Grotesk',sans-serif;
+}
+.logo{
+  font-weight:500;
+  font-size:20px;
+  letter-spacing:-0.02em;
+  display:flex;align-items:center;gap:10px;
+}
+.logo::before{
+  content:"";
+  display:inline-block;
+  width:14px;height:14px;
+  background:var(--stone);
+  border-radius:50%;
+}
+.nav-links{
+  display:flex;
+  gap: clamp(20px, 3vw, 48px);
+  font-size:15px;
+}
+.nav-links a{
+  position:relative;
+  padding-bottom:2px;
+  transition: color .25s ease;
+}
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  left:0; bottom:-2px;
+  width:0; height:1px;
+  background:var(--ochre);
+  transition: width .3s ease;
+}
+.nav-links a:hover{color:var(--ochre);}
+.nav-links a:hover::after{width:100%;}
+
+/* HERO */
+.hero{
+  padding: calc(100px + 4vh) var(--pad) 60px;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image: url('https://image.qwenlm.ai/public_source/5f8183c3-a059-469b-999b-8eada98659f7/1b13ee074-787e-4413-a126-f34b11f58019.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.08;
+  z-index:0;
+  transform: translateY(var(--shift,0));
+  transition: transform .1s linear;
+}
+.hero > *{position:relative; z-index:1;}
+.hero-marker{
+  color:var(--stone);
+  margin-bottom: clamp(40px, 8vh, 100px);
+}
+.hero h1{
+  font-size: clamp(3rem, 10vw, 11rem);
+  margin-bottom: clamp(30px, 4vh, 60px);
+  max-width: 14ch;
+}
+.hero h1 .line2{
+  color:var(--stone);
+  display:block;
+}
+.hero-sub{
+  max-width: 640px;
+  padding-top: 24px;
+  border-top:1px solid var(--line);
+  font-size:16px;
+  color:#555;
+  font-style:italic;
+}
+.hero-scroll{
+  align-self:flex-start;
+  margin-top: clamp(40px, 8vh, 100px);
+  font-size:17px;
+  position:relative;
+  padding-bottom:4px;
+  display:inline-block;
+}
+.hero-scroll::after{
+  content:"";
+  position:absolute;
+  left:0; bottom:0;
+  width:100%; height:1px;
+  background:var(--ochre);
+}
+.hero-scroll:hover{color:var(--ochre);}
+
+/* MANIFEST */
+.manifest{
+  background:var(--stone);
+  color:var(--milk);
+  padding: clamp(80px, 14vh, 200px) var(--pad);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.manifest::before{
+  content:"";
+  position:absolute; inset:0;
+  background-image: url('https://image.qwenlm.ai/public_source/5f8183c3-a059-469b-999b-8eada98659f7/1b13ee074-787e-4413-a126-f34b11f58019.png');
+  background-size:cover;
+  opacity:0.1;
+  mix-blend-mode:overlay;
+}
+.manifest p{
+  font-family:'Space Grotesk',sans-serif;
+  font-size: clamp(1.75rem, 4.5vw, 4rem);
+  line-height:1.2;
+  letter-spacing:-0.02em;
+  max-width: 20ch;
+  margin: 0 auto;
+  font-weight:400;
+  position:relative;
+}
+
+/* SPLIT */
+.split{
+  padding: clamp(80px, 10vh, 140px) var(--pad);
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 100px);
+  align-items:center;
+}
+.passepartout{
+  background:#FDFBF6;
+  padding: clamp(16px, 2vw, 32px);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.03);
+  border:1px solid rgba(0,0,0,0.04);
+}
+.passepartout img{
+  width:100%;
+  aspect-ratio: 4/5;
+  object-fit:cover;
+  filter: grayscale(15%) contrast(1.02);
+}
+.split-label{color:var(--stone); margin-bottom: 24px;}
+.split h2{
+  font-size: clamp(2rem, 4.5vw, 4.5rem);
+  margin-bottom: 28px;
+  letter-spacing:-0.02em;
+}
+.split-text{
+  font-size:17px;
+  max-width: 48ch;
+  color:#333;
+}
+.split-text p + p{margin-top:18px;}
+.quote{
+  margin-top: clamp(32px, 4vw, 56px);
+  padding: 24px 0 24px 28px;
+  border-left:2px solid var(--stone);
+  font-style:italic;
+  font-size:18px;
+  max-width:44ch;
+  color:#222;
+}
+.giant-num{
+  grid-column: 2;
+  font-family:'Space Grotesk',sans-serif;
+  font-size: clamp(5rem, 18vw, 18rem);
+  line-height:0.85;
+  letter-spacing:-0.04em;
+  color:var(--graphite);
+  text-align:right;
+  padding-top: 20px;
+  font-weight:500;
+}
+.giant-num small{
+  display:block;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform:uppercase;
+  color:var(--stone);
+  font-family:'JetBrains Mono',monospace;
+  font-weight:400;
+  margin-top: 16px;
+}
+
+/* TIMELINE */
+.timeline{
+  padding: clamp(60px, 8vh, 100px) var(--pad);
+  border-top:1px solid var(--line);
+  background: var(--paper);
+}
+.timeline-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  margin-bottom: clamp(40px, 5vh, 70px);
+  flex-wrap:wrap;
+  gap:20px;
+}
+.timeline-head .label{color:var(--ochre);}
+.timeline-line{
+  position:relative;
+  display:grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  padding-top: 40px;
+  border-top:1px solid var(--line);
+}
+.timeline-line::before{
+  content:"";
+  position:absolute;
+  top:-1px; left:0; right:0;
+  height:1px;
+  background:var(--stone);
+}
+.tl-item{
+  padding: 24px 20px 0 0;
+  position:relative;
+}
+.tl-item::before{
+  content:"";
+  position:absolute;
+  top:-4px; left:0;
+  width:8px; height:8px;
+  border-radius:50%;
+  background:var(--stone);
+  transition: background .3s;
+}
+.tl-item:hover::before{background:var(--ochre);}
+.tl-year{
+  font-family:'Space Grotesk',sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight:500;
+  letter-spacing:-0.02em;
+  margin-bottom: 8px;
+}
+.tl-text{
+  font-size:14px;
+  color:#444;
+  max-width:22ch;
+  line-height:1.45;
+}
+
+/* PROPERTIES */
+.properties{
+  padding: clamp(80px, 10vh, 140px) var(--pad);
+  border-top:1px solid var(--line);
+}
+.prop-head{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 100px);
+  margin-bottom: clamp(50px, 7vh, 100px);
+  align-items:end;
+}
+.prop-head h2{
+  font-size: clamp(2rem, 5vw, 5rem);
+  letter-spacing:-0.02em;
+  line-height:1;
+}
+.prop-head p{
+  font-size:17px;
+  color:#444;
+  max-width: 46ch;
+}
+.prop-grid{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  border-top:1px solid var(--line);
+}
+.prop-cell{
+  padding: clamp(24px, 3vw, 40px) 0;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  gap: 16px;
+  min-height: 260px;
+}
+.prop-cell .ring{
+  width: 100px; height: 100px;
+  position:relative;
+}
+.prop-cell .ring svg{
+  width:100%; height:100%;
+  transform: rotate(-90deg);
+}
+.prop-cell .ring .bg{
+  fill:none; stroke: var(--line); stroke-width: 3;
+}
+.prop-cell .ring .fg{
+  fill:none; stroke: var(--stone); stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 283;
+  stroke-dashoffset: var(--offset, 283);
+  transition: stroke-dashoffset 1.6s cubic-bezier(0.2,0.7,0.2,1);
+}
+.prop-cell .ring .val{
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Space Grotesk',sans-serif;
+  font-size: 20px;
+  font-weight:500;
+  letter-spacing:-0.02em;
+}
+.prop-cell .name{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--stone);
+}
+.prop-cell .desc{
+  font-size:14px;
+  color:#444;
+  line-height:1.5;
+}
+.prop-cell .unit{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:#888;
+  margin-top:auto;
+}
+
+/* COMPARISON BAR */
+.compare{
+  padding: clamp(60px, 8vh, 100px) var(--pad);
+  border-top:1px solid var(--line);
+}
+.compare-head{margin-bottom: clamp(40px, 5vh, 70px);}
+.compare h3{
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  letter-spacing:-0.02em;
+  margin-top: 14px;
+}
+.bars{
+  display:flex;
+  flex-direction:column;
+  gap: 24px;
+}
+.bar-row{
+  display:grid;
+  grid-template-columns: 140px 1fr 80px;
+  gap: 20px;
+  align-items:center;
+}
+.bar-row .lbl{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--stone);
+}
+.bar-track{
+  height: 2px;
+  background: var(--line);
+  position:relative;
+}
+.bar-fill{
+  position:absolute;
+  left:0; top:-3px;
+  height: 8px;
+  background: var(--stone);
+  border-radius: 4px;
+  width: 0;
+  transition: width 1.4s cubic-bezier(0.2,0.7,0.2,1);
+}
+.bar-fill.accent{background: var(--ochre);}
+.bar-row .val{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:16px;
+  text-align:right;
+  letter-spacing:-0.01em;
+}
+
+/* PRODUCTION */
+.production{
+  padding: clamp(80px, 10vh, 140px) var(--pad);
+  border-top:1px solid var(--line);
+}
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  margin-bottom: clamp(50px, 6vh, 90px);
+  flex-wrap:wrap;
+  gap:20px;
+}
+.section-head .label{color:var(--stone);}
+.section-head h2{
+  font-size: clamp(2rem, 5vw, 5rem);
+  letter-spacing:-0.02em;
+  line-height:1;
+}
+.cards{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+}
+.card{
+  display:flex;
+  flex-direction:column;
+  transition: transform .4s ease;
+}
+.card:hover{transform: translateY(-4px);}
+.card .passepartout{
+  margin-bottom: 24px;
+}
+.card .passepartout img{aspect-ratio: 4/5;}
+.card-num{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  padding-bottom:8px;
+  margin-bottom: 14px;
+  border-bottom:1px solid var(--line);
+}
+.card-num .n{
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;
+  letter-spacing:0.1em;
+  color:var(--stone);
+  position:relative;
+  padding-bottom:3px;
+}
+.card:hover .card-num .n::after{
+  content:"";
+  position:absolute;
+  left:0; bottom:0;
+  width:100%; height:1px;
+  background:var(--ochre);
+}
+.card-num .t{
+  font-family:'Space Grotesk',sans-serif;
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  letter-spacing:0.02em;
+}
+.card p{font-size:15px;color:#444;max-width: 36ch;}
+.card-specs{
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  gap: 8px;
+}
+.card-spec{
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  gap: 12px;
+}
+.card-spec .k{
+  color:var(--stone);
+  font-family:'JetBrains Mono',monospace;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  font-size:11px;
+  white-space:nowrap;
+}
+.card-spec .v{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  color:#222;
+  text-align:right;
+}
+
+/* SIZES GRID */
+.sizes{
+  padding: clamp(60px, 8vh, 100px) var(--pad);
+  border-top:1px solid var(--line);
+}
+.sizes-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:20px;
+  margin-bottom: clamp(40px, 5vh, 70px);
+}
+.sizes h3{
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  letter-spacing:-0.02em;
+}
+.sizes-grid{
+  display:grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+  background: var(--line);
+  border:1px solid var(--line);
+}
+.size-cell{
+  background: var(--paper);
+  padding: clamp(20px, 2.5vw, 36px) clamp(16px, 2vw, 28px);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height: 180px;
+  transition: background .3s ease;
+  cursor: pointer;
+}
+.size-cell:hover{background: rgba(168,101,58,0.06);}
+.size-cell .cat{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color: var(--stone);
+}
+.size-cell .num{
+  font-family:'Space Grotesk',sans-serif;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  font-weight:500;
+  letter-spacing:-0.02em;
+  line-height:1;
+  margin: 14px 0;
+}
+.size-cell .num span{
+  font-size: 0.5em;
+  color: var(--stone);
+  margin-left: 2px;
+}
+.size-cell .sub{
+  font-size:12px;
+  color:#666;
+  line-height:1.4;
+}
+
+/* ADVANTAGES */
+.advantages{
+  padding: clamp(80px, 10vh, 140px) var(--pad);
+  border-top:1px solid var(--line);
+}
+.adv-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  border-top:1px solid var(--line);
+  border-left:1px solid var(--line);
+}
+.adv-cell{
+  padding: clamp(40px, 5vw, 72px);
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  min-height: 240px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition: background .4s ease;
+}
+.adv-cell:hover{background:rgba(90,107,95,0.04);}
+.adv-cell .num{
+  color:var(--stone);
+  font-size:12px;
+}
+.adv-cell h3{
+  font-family:'Space Grotesk',sans-serif;
+  font-size: clamp(1.8rem, 3.5vw, 3.2rem);
+  letter-spacing:-0.02em;
+  line-height:1.05;
+  font-weight:500;
+  margin-top:auto;
+}
+.adv-cell p{
+  font-size:15px;
+  color:#444;
+  max-width:36ch;
+  margin-top:16px;
+}
+
+/* PROCESS */
+.process{
+  padding: clamp(80px, 10vh, 140px) var(--pad);
+  border-top:1px solid var(--line);
+}
+.steps{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(50px, 6vh, 80px);
+  border-top:1px solid var(--line);
+}
+.step{
+  padding: clamp(32px, 4vw, 56px) clamp(24px, 3vw, 48px);
+  border-right:1px solid var(--line);
+}
+.step:last-child{border-right:none;}
+.step .num{
+  color:var(--stone);
+  margin-bottom: 40px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.step .num::before{
+  content:"";
+  width:24px; height:1px;
+  background:var(--stone);
+}
+.step h3{
+  font-family:'Space Grotesk',sans-serif;
+  font-size: clamp(2rem, 4vw, 3.8rem);
+  letter-spacing:-0.02em;
+  font-weight:500;
+  margin-bottom: 20px;
+  line-height:1;
+}
+.step p{
+  font-size:15px;
+  color:#444;
+  max-width:32ch;
+}
+
+/* FORM */
+.form-block{
+  background:var(--graphite);
+  color:var(--milk);
+  padding: clamp(80px, 12vh, 160px) var(--pad);
+}
+.form-inner{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 120px);
+  align-items:start;
+}
+.form-block h2{
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  letter-spacing:-0.02em;
+  line-height:0.95;
+  font-weight:500;
+  margin-bottom: 24px;
+}
+.form-block .sub{
+  color:#A8A8A0;
+  font-size:16px;
+  margin-bottom: 48px;
+  padding-bottom: 32px;
+  border-bottom:1px solid rgba(245,241,232,0.12);
+}
+.form-label-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  margin-bottom: 40px;
+}
+.form-label-row .idx{color:var(--stone);}
+.form-label-row .t{
+  font-size: 11px;
+  color: #6b6b64;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+}
+form{display:flex;flex-direction:column;gap:28px;}
+.field{
+  position:relative;
+  border-bottom:1px solid rgba(245,241,232,0.25);
+}
+.field label{
+  position:absolute;
+  top:14px; left:0;
+  font-size:14px;
+  color:#A8A8A0;
+  pointer-events:none;
+  transition: all .25s ease;
+  letter-spacing:0.02em;
+}
+.field input,
+.field select,
+.field textarea{
+  width:100%;
+  background:transparent;
+  border:none;
+  color:var(--milk);
+  font-family:inherit;
+  font-size:17px;
+  padding: 14px 0 10px;
+  outline:none;
+}
+.field textarea{resize:none;min-height:60px;}
+.field select option{background:var(--graphite);color:var(--milk);}
+.field input:focus,
+.field select:focus,
+.field textarea:focus{border-bottom-color:var(--ochre);}
+.field input:focus + label,
+.field select:focus + label,
+.field textarea:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field select.has-value + label,
+.field textarea:not(:placeholder-shown) + label{
+  top:-10px;
+  font-size:11px;
+  color:var(--ochre);
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+}
+.submit{
+  margin-top: 16px;
+  padding: 22px;
+  background:var(--graphite);
+  color:var(--milk);
+  border:1px solid var(--ochre);
+  font-family:'Space Grotesk',sans-serif;
+  font-size:17px;
+  letter-spacing:0.02em;
+  cursor:pointer;
+  transition: all .3s ease;
+  min-height:56px;
+}
+.submit:hover{
+  background:var(--ochre);
+  color:var(--graphite);
+}
+
+/* FOOTER */
+footer{
+  background:var(--graphite);
+  color:var(--milk);
+  padding: 40px var(--pad) 32px;
+  border-top:1px solid rgba(245,241,232,0.1);
+  font-size:14px;
+}
+footer .row{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:16px;
+  padding: 14px 0;
+  border-bottom:1px solid rgba(245,241,232,0.08);
+}
+footer .row:last-child{border-bottom:none;}
+footer .city{color:var(--milk);letter-spacing:0.02em;}
+footer .muted{color:#8a8a82;font-size:12px;}
+footer a:hover{color:var(--ochre);}
+
+/* ANIMATIONS */
+.reveal{
+  opacity:0;
+  transform: translateY(24px);
+  transition: opacity 1s cubic-bezier(0.2,0.7,0.2,1), transform 1s cubic-bezier(0.2,0.7,0.2,1);
+}
+.reveal.in{opacity:1;transform:none;}
+
+/* RESPONSIVE */
+@media (max-width: 960px){
+  .prop-grid{grid-template-columns: repeat(2, 1fr);}
+  .sizes-grid{grid-template-columns: repeat(3, 1fr);}
+  .bar-row{grid-template-columns: 100px 1fr 60px;}
+  .timeline-line{grid-template-columns: repeat(2, 1fr); row-gap: 40px;}
+}
+@media (max-width: 860px){
+  .nav-links{display:none;}
+  .split{grid-template-columns:1fr;}
+  .giant-num{grid-column:1;text-align:left;}
+  .cards{grid-template-columns:1fr;gap:48px;}
+  .adv-grid{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr;border-top:none;}
+  .step{border-right:none;border-top:1px solid var(--line);}
+  .form-inner{grid-template-columns:1fr;}
+  footer .row{flex-direction:column;gap:8px;}
+  .prop-head{grid-template-columns:1fr;}
+  .sizes-grid{grid-template-columns: repeat(2, 1fr);}
+  .bar-row{grid-template-columns: 1fr; gap: 6px;}
+  .bar-row .val{text-align:left;}
+  .timeline-line{grid-template-columns: 1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav class="sticky">
+  <a href="#top" class="logo">Горизонт</a>
+  <div class="nav-links">
+    <a href="#stone">Камень</a>
+    <a href="#properties">Свойства</a>
+    <a href="#production">Продукция</a>
+    <a href="#process">Процесс</a>
+    <a href="#contact">Связаться</a>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div>
+    <div class="mono hero-marker reveal">[ 01 / КАРЬЕР ]</div>
+    <h1 class="display reveal">
+      ЕДИНСТВЕННЫЙ<span class="line2">В&nbsp;РОССИИ</span>
+    </h1>
+    <h1 class="display reveal" style="margin-top:-0.15em;">
+      КАРЬЕР<span class="line2">ТАЛЬКОХЛОРИТА</span>
+    </h1>
+  </div>
+
+  <div class="reveal">
+    <p class="hero-sub">Месторождение Каллиево-Муренанваара · Карелия · с 1876 года</p>
+    <a href="#production" class="hero-scroll">Смотреть продукцию ↓</a>
+  </div>
+</section>
+
+<section class="manifest reveal">
+  <p>Мы не добываем камень.<br>Мы продолжаем дело, которому<br>больше полутора веков.</p>
+</section>
+
+<section class="split" id="stone">
+  <div class="passepartout reveal">
+    <img src="https://image.qwenlm.ai/public_source/5f8183c3-a059-469b-999b-8eada98659f7/1fea7ec0f-f87c-4090-8067-f68d28e5a09f.png" alt="Карьер Каллиево-Муренанваара">
+  </div>
+  <div>
+    <div class="mono split-label reveal">[ 02 / НАСЛЕДИЕ ]</div>
+    <h2 class="display reveal">Камень<br>с&nbsp;историей.</h2>
+    <div class="split-text reveal">
+      <p>Талькохлорит — метаморфическая порода, рождённая давлением и температурой земной коры более двух миллиардов лет назад. В Карелии его начали добывать ещё во времена Российской империи — для облицовки печей в императорских дворцах.</p>
+      <p>Месторождение Каллиево-Муренанваара — одно из крупнейших в Европе. Его подтверждённые запасы обеспечивают стабильность добычи на десятилетия вперёд.</p>
+    </div>
+    <blockquote class="quote reveal">
+      «Мастера XVIII века не знали слова „теплоёмкость“. Но они знали этот камень.»
+    </blockquote>
+  </div>
+  <div class="giant-num reveal">
+    1&nbsp;800&nbsp;000<small>м³ · подтверждённые запасы</small>
+  </div>
+</section>
+
+<section class="timeline">
+  <div class="timeline-head">
+    <div class="mono label reveal" style="color:var(--ochre);">[ ХРОНОЛОГИЯ ]</div>
+    <h3 class="display reveal" style="font-size:clamp(1.6rem, 2.8vw, 2.4rem); letter-spacing:-0.02em;">Полтора века<br>с этим камнем.</h3>
+  </div>
+  <div class="timeline-line reveal">
+    <div class="tl-item">
+      <div class="tl-year">1876</div>
+      <div class="tl-text">Начало промышленной разработки месторождения Каллиево-Муренанваара</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1932</div>
+      <div class="tl-text">Запуск механизированного карьера, поставки для оборонной промышленности</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1974</div>
+      <div class="tl-text">Геологическая разведка, подтверждение запасов категории A+B+C1</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2012</div>
+      <div class="tl-text">Образование компании «Горизонт», модернизация производства</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2026</div>
+      <div class="tl-text">Единственный в России карьер талькохлорита с полным циклом</div>
+    </div>
+  </div>
+</section>
+
+<section class="properties" id="properties">
+  <div class="prop-head">
+    <div>
+      <div class="mono reveal" style="color:var(--stone); margin-bottom:20px;">[ 03 / СВОЙСТВА КАМНЯ ]</div>
+      <h2 class="display reveal">Физика<br>талькохлорита.</h2>
+    </div>
+    <p class="reveal">Уникальное сочетание высокой теплоёмкости, низкой теплопроводности и огнестойкости. Идеальный материал для печей, каминов, бань и промышленных огнеупоров.</p>
+  </div>
+
+  <div class="prop-grid">
+    <div class="prop-cell reveal">
+      <div class="ring" data-percent="72">
+        <svg viewBox="0 0 100 100">
+          <circle class="bg" cx="50" cy="50" r="45"></circle>
+          <circle class="fg" cx="50" cy="50" r="45" style="--offset: 283;"></circle>
+        </svg>
+        <div class="val">2.8</div>
+      </div>
+      <div class="name">Плотность</div>
+      <div class="desc">Высокая плотность обеспечивает долговечность и устойчивость к механическим нагрузкам.</div>
+      <div class="unit">г/см³ · 2.7–2.9</div>
+    </div>
+    <div class="prop-cell reveal">
+      <div class="ring" data-percent="98">
+        <svg viewBox="0 0 100 100">
+          <circle class="bg" cx="50" cy="50" r="45"></circle>
+          <circle class="fg" cx="50" cy="50" r="45"></circle>
+        </svg>
+        <div class="val">0.98</div>
+      </div>
+      <div class="name">Теплоёмкость</div>
+      <div class="desc">В 2.5 раза выше, чем у печного кирпича. Аккумулирует и долго отдаёт тепло.</div>
+      <div class="unit">кДж/кг·К</div>
+    </div>
+    <div class="prop-cell reveal">
+      <div class="ring" data-percent="54">
+        <svg viewBox="0 0 100 100">
+          <circle class="bg" cx="50" cy="50" r="45"></circle>
+          <circle class="fg" cx="50" cy="50" r="45"></circle>
+        </svg>
+        <div class="val">6.0</div>
+      </div>
+      <div class="name">Теплопроводность</div>
+      <div class="desc">Равномерно распределяет тепло по поверхности, исключая локальный перегрев.</div>
+      <div class="unit">Вт/м·К</div>
+    </div>
+    <div class="prop-cell reveal">
+      <div class="ring" data-percent="88">
+        <svg viewBox="0 0 100 100">
+          <circle class="bg" cx="50" cy="50" r="45"></circle>
+          <circle class="fg" cx="50" cy="50" r="45"></circle>
+        </svg>
+        <div class="val">1600</div>
+      </div>
+      <div class="name">Огнеупорность</div>
+      <div class="desc">Выдерживает многократные циклы нагрева без трещин и разрушения структуры.</div>
+      <div class="unit">°C · максимум</div>
+    </div>
+  </div>
+</section>
+
+<section class="compare">
+  <div class="compare-head">
+    <div class="mono reveal" style="color:var(--ochre);">[ СРАВНЕНИЕ ]</div>
+    <h3 class="display reveal">Теплоёмкость<br>в сравнении.</h3>
+  </div>
+  <div class="bars">
+    <div class="bar-row reveal">
+      <div class="lbl">Талькохлорит</div>
+      <div class="bar-track"><div class="bar-fill accent" data-width="98"></div></div>
+      <div class="val">0.98</div>
+    </div>
+    <div class="bar-row reveal">
+      <div class="lbl">Гранит</div>
+      <div class="bar-track"><div class="bar-fill" data-width="79"></div></div>
+      <div class="val">0.79</div>
+    </div>
+    <div class="bar-row reveal">
+      <div class="lbl">Мрамор</div>
+      <div class="bar-track"><div class="bar-fill" data-width="75"></div></div>
+      <div class="val">0.75</div>
+    </div>
+    <div class="bar-row reveal">
+      <div class="lbl">Шамот</div>
+      <div class="bar-track"><div class="bar-fill" data-width="60"></div></div>
+      <div class="val">0.60</div>
+    </div>
+    <div class="bar-row reveal">
+      <div class="lbl">Печной кирпич</div>
+      <div class="bar-track"><div class="bar-fill" data-width="42"></div></div>
+      <div class="val">0.42</div>
+    </div>
+  </div>
+</section>
+
+<section class="production" id="production">
+  <div class="section-head">
+    <div class="mono label reveal">[ 04 / ПРОДУКЦИЯ ]</div>
+    <h2 class="display reveal">Три формы<br>одного камня.</h2>
+  </div>
+
+  <div class="cards">
+    <article class="card reveal">
+      <div class="passepartout">
+        <img src="https://image.qwenlm.ai/public_source/5f8183c3-a059-469b-999b-8eada98659f7/1f74fef2d-5586-4902-a955-d3451e1ca7e3.png" alt="Плиты">
+      </div>
+      <div class="card-num">
+        <span class="n">01</span>
+        <span class="t display">Плиты</span>
+      </div>
+      <p>Облицовочные плиты для печей, каминов и фасадов. Шлифованная или пиленая поверхность, индивидуальные размеры по чертежу.</p>
+      <div class="card-specs">
+        <div class="card-spec"><span class="k">Толщина</span><span class="v">20 · 30 · 40 · 50 мм</span></div>
+        <div class="card-spec"><span class="k">Макс. размер</span><span class="v">1000 × 500 мм</span></div>
+        <div class="card-spec"><span class="k">Поверхность</span><span class="v">Шлиф · пила</span></div>
+        <div class="card-spec"><span class="k">Применение</span><span class="v">Печи · камины</span></div>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="passepartout">
+        <img src="https://image.qwenlm.ai/public_source/5f8183c3-a059-469b-999b-8eada98659f7/15cd173bd-284b-47e2-b58d-6cc2929849b0.png" alt="Плитка">
+      </div>
+      <div class="card-num">
+        <span class="n">02</span>
+        <span class="t display">Плитка</span>
+      </div>
+      <p>Калиброванная плитка для бань и саун. Стандартные размеры, идеальная геометрия, стабильное качество в каждой партии.</p>
+      <div class="card-specs">
+        <div class="card-spec"><span class="k">Формат А</span><span class="v">250 × 125 × 10 мм</span></div>
+        <div class="card-spec"><span class="k">Формат Б</span><span class="v">300 × 150 × 15 мм</span></div>
+        <div class="card-spec"><span class="k">Формат В</span><span class="v">400 × 200 × 20 мм</span></div>
+        <div class="card-spec"><span class="k">Упаковка</span><span class="v">Гофрокартон · плёнка</span></div>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="passepartout">
+        <img src="https://image.qwenlm.ai/public_source/5f8183c3-a059-469b-999b-8eada98659f7/1c3ac76d8-7296-490d-ae8c-33fe694f36b9.png" alt="Порошок">
+      </div>
+      <div class="card-num">
+        <span class="n">03</span>
+        <span class="t display">Порошок</span>
+      </div>
+      <p>Молотый талькохлорит для литья, огнеупорных смесей и промышленных задач. Фракции подбираются под специфику заказчика.</p>
+      <div class="card-specs">
+        <div class="card-spec"><span class="k">Фракция 1</span><span class="v">0 – 0.1 мм</span></div>
+        <div class="card-spec"><span class="k">Фракция 2</span><span class="v">0 – 1 мм</span></div>
+        <div class="card-spec"><span class="k">Фракция 3</span><span class="v">0 – 5 мм</span></div>
+        <div class="card-spec"><span class="k">Тара</span><span class="v">МКР 1000 кг</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sizes">
+  <div class="sizes-head">
+    <div>
+      <div class="mono reveal" style="color:var(--ochre); margin-bottom:14px;">[ КАТАЛОГ РАЗМЕРОВ ]</div>
+      <h3 class="display reveal">Склад и формат.</h3>
+    </div>
+    <p class="reveal" style="font-size:15px; color:#555; max-width:40ch;">Основные позиции со склада в Медвежьегорске. Нестандартные размеры — по запросу, срок изготовления 5–10 рабочих дней.</p>
+  </div>
+  <div class="sizes-grid">
+    <div class="size-cell reveal">
+      <div class="cat">Плитка</div>
+      <div class="num">250×125<span>×10 мм</span></div>
+      <div class="sub">Шлифованная · для парной</div>
+    </div>
+    <div class="size-cell reveal">
+      <div class="cat">Плитка</div>
+      <div class="num">300×150<span>×15 мм</span></div>
+      <div class="sub">Шлифованная · универсальная</div>
+    </div>
+    <div class="size-cell reveal">
+      <div class="cat">Плита</div>
+      <div class="num">500×300<span>×30 мм</span></div>
+      <div class="sub">Облицовка печей</div>
+    </div>
+    <div class="size-cell reveal">
+      <div class="cat">Плита</div>
+      <div class="num">1000×500<span>×40 мм</span></div>
+      <div class="sub">Крупный формат · фасад</div>
+    </div>
+    <div class="size-cell reveal">
+      <div class="cat">Каменка</div>
+      <div class="num">60–150<span>мм</span></div>
+      <div class="sub">Колотые камни для бани</div>
+    </div>
+    <div class="size-cell reveal">
+      <div class="cat">Щебень</div>
+      <div class="num">20–40<span>мм</span></div>
+      <div class="sub">Засыпка · огнеупоры</div>
+    </div>
+    <div class="size-cell reveal">
+      <div class="cat">Порошок</div>
+      <div class="num">0–0.1<span>мм</span></div>
+      <div class="sub">Микрокальцит · литьё</div>
+    </div>
+    <div class="size-cell reveal">
+      <div class="cat">Порошок</div>
+      <div class="num">0–1<span>мм</span></div>
+      <div class="sub">Огнеупорные смеси</div>
+    </div>
+    <div class="size-cell reveal">
+      <div class="cat">Порошок</div>
+      <div class="num">0–5<span>мм</span></div>
+      <div class="sub">Формовочные массы</div>
+    </div>
+    <div class="size-cell reveal">
+      <div class="cat">Порошок</div>
+      <div class="num">0–10<span>мм</span></div>
+      <div class="sub">Промышленное применение</div>
+    </div>
+    <div class="size-cell reveal">
+      <div class="cat">Крошка</div>
+      <div class="num">0–20<span>мм</span></div>
+      <div class="sub">Декор · ландшафт</div>
+    </div>
+    <div class="size-cell reveal">
+      <div class="cat">Индивидуал</div>
+      <div class="num">По<span>чертежу</span></div>
+      <div class="sub">Любой размер до 1200 мм</div>
+    </div>
+  </div>
+</section>
+
+<section class="advantages">
+  <div class="section-head">
+    <div class="mono label reveal">[ 05 / ПРЕИМУЩЕСТВА ]</div>
+    <h2 class="display reveal">Почему мы.</h2>
+  </div>
+
+  <div class="adv-grid">
+    <div class="adv-cell reveal">
+      <span class="mono num">— 01</span>
+      <h3 class="display">Прямо<br>с&nbsp;карьера.</h3>
+      <p>Без посредников и торговых сетей. Вы работаете с добытчиком напрямую — цены формируются у истока.</p>
+    </div>
+    <div class="adv-cell reveal">
+      <span class="mono num">— 02</span>
+      <h3 class="display">Своё<br>производство.</h3>
+      <p>Полный цикл: добыча, распиловка, шлифовка, калибровка. Контроль качества на каждом этапе.</p>
+    </div>
+    <div class="adv-cell reveal">
+      <span class="mono num">— 03</span>
+      <h3 class="display">Отгрузка<br>из&nbsp;Карелии.</h3>
+      <p>Склад в Медвежьегорске. Доставка по России, СНГ и за рубеж автомобильным и ж/д транспортом.</p>
+    </div>
+    <div class="adv-cell reveal">
+      <span class="mono num">— 04</span>
+      <h3 class="display">150&nbsp;лет<br>истории.</h3>
+      <p>Месторождение разрабатывается с 1876 года. Подтверждённые запасы 1.8 млн м³ — стабильность на поколения.</p>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="section-head">
+    <div class="mono label reveal">[ 06 / ПРОЦЕСС ]</div>
+    <h2 class="display reveal">Три шага —<br>один камень.</h2>
+  </div>
+
+  <div class="steps">
+    <div class="step reveal">
+      <div class="mono num">01</div>
+      <h3 class="display">Выбрать</h3>
+      <p>Определите формат, объём и фракцию. Мы подберём оптимальное решение под задачу — от единичной печи до промышленной партии.</p>
+    </div>
+    <div class="step reveal">
+      <div class="mono num">02</div>
+      <h3 class="display">Заявить</h3>
+      <p>Оставьте заявку через форму. Ответ в течение одного рабочего дня — без менеджеров-посредников, напрямую с производства.</p>
+    </div>
+    <div class="step reveal">
+      <div class="mono num">03</div>
+      <h3 class="display">Получить</h3>
+      <p>Отгрузка с карьера в Медвежьегорске. Доставка по России, СНГ и за рубеж — автомобильным и железнодорожным транспортом.</p>
+    </div>
+  </div>
+</section>
+
+<section class="form-block" id="contact">
+  <div class="form-inner">
+    <div class="reveal">
+      <h2 class="display">Написать<br>нам.</h2>
+      <p class="sub">Ответ в течение одного рабочего дня.</p>
+      <div class="form-label-row">
+        <span class="mono idx">[ 07 / СВЯЗЬ ]</span>
+        <span class="t">Form · secure</span>
+      </div>
+    </div>
+
+    <form class="reveal" onsubmit="event.preventDefault(); this.querySelector('.submit').textContent='Отправлено ✓';">
+      <div class="field">
+        <input type="text" id="name" placeholder=" " required>
+        <label for="name">Имя</label>
+      </div>
+      <div class="field">
+        <input type="tel" id="phone" placeholder=" " required>
+        <label for="phone">Телефон</label>
+      </div>
+      <div class="field">
+        <input type="email" id="email" placeholder=" " required>
+        <label for="email">Email</label>
+      </div>
+      <div class="field">
+        <select id="product" required onchange="this.classList.toggle('has-value', this.value!=='')">
+          <option value="" disabled selected></option>
+          <option>Плиты облицовочные</option>
+          <option>Плитка для бани</option>
+          <option>Порошок молотый</option>
+          <option>Камни для каменки</option>
+          <option>Щебень · крошка</option>
+          <option>Другое</option>
+        </select>
+        <label for="product">Продукция</label>
+      </div>
+      <div class="field">
+        <textarea id="comment" placeholder=" " rows="2"></textarea>
+        <label for="comment">Комментарий</label>
+      </div>
+      <button type="submit" class="submit">Отправить заявку</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="row">
+    <span class="city">Медвежьегорск · Республика Карелия · Россия</span>
+    <span>info@gorizont-karelia.ru · +7 (814) 000-00-00</span>
+  </div>
+  <div class="row">
+    <span>© 2012—2026 · Горизонт · Карелия</span>
+    <span class="mono muted" style="text-transform:none;letter-spacing:0;">Единственный в России карьер талькохлорита</span>
+  </div>
+  <div class="row">
+    <a href="#" class="muted">Политика конфиденциальности</a>
+    <span class="muted">Сайт носит информационный характер</span>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      e.target.querySelectorAll('.ring').forEach(ring=>{
+        const p = parseInt(ring.dataset.percent || 0);
+        const fg = ring.querySelector('.fg');
+        if(fg){
+          const circumference = 283;
+          const offset = circumference - (circumference * p / 100);
+          setTimeout(()=>{ fg.style.strokeDashoffset = offset; }, 100);
+        }
+      });
+      e.target.querySelectorAll('.bar-fill').forEach(b=>{
+        const w = b.dataset.width;
+        setTimeout(()=>{ b.style.width = w + '%'; }, 200);
+      });
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.15, rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const hero = document.querySelector('.hero');
+window.addEventListener('scroll', ()=>{
+  const y = window.scrollY;
+  if(y < window.innerHeight * 1.5){
+    hero.style.setProperty('--shift', (y * 0.18) + 'px');
+  }
+}, {passive:true});
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    const id = a.getAttribute('href');
+    if(id.length>1){
+      const target = document.querySelector(id);
+      if(target){
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 70;
+        window.scrollTo({top, behavior:'smooth'});
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
+
